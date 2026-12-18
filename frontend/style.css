@@ -40,16 +40,22 @@ header {
     padding: 18px 7%;
 }
 
+/* Logo Styling */
 .logo {
-    color: var(--white);
-    font-size: 26px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
 }
 
-.logo span {
-    color: var(--orange);
-    font-size: 30px;
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
 .nav-links {
