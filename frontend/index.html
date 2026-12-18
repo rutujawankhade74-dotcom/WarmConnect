@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,10 +13,17 @@
 </head>
 
 <body>
+
+    <!-- Snowfall Animation -->
+    <div class="snow-container" id="snow"></div>
+
+    <!-- Navigation -->
     <header>
         <nav class="navbar">
 
-            <a href="#home" class="logo"> WarmConnect</a>
+            <a href="#home" class="logo">
+                <span>♡</span> WarmConnect
+            </a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -24,52 +32,170 @@
                 <li><a href="#impact">Our Impact</a></li>
             </ul>
 
-            <a href="#donate" class="nav-button">Donate Now</a>
+            <a href="#donate" class="nav-button">♥ Donate Now</a>
 
         </nav>
     </header>
 
-<!-- 5. How It Works -->
-<section id="how-it-works">
 
-    <div class="section-heading">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tagline">
+                ❄ THIS WINTER, BE SOMEONE'S WARMTH
+            </span>
+
+            <h1>
+                Share Warmth.<br>
+                <span>Spread Hope.</span>
+            </h1>
+
+            <p>
+                Every blanket, every jacket and every small act
+                of kindness can make someone's winter warmer.
+                Join WarmConnect and help connect donations
+                with communities in need.
+            </p>
+            
+
+            <div class="hero-buttons">
+
+                <a href="#donate" class="primary-button">
+                    🎁 Donate Essentials →
+                </a>
+
+                <a href="#about" class="secondary-button">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+
+        <h2>Together, We Can Make a Difference</h2>
+
+        <div class="impact-container">
+
+            <div class="impact-card">
+                <h3>0+</h3>
+                <p>People Supported</p>
+            </div>
+
+            <div class="impact-card">
+                <h3>0+</h3>
+                <p>Donations Collected</p>
+            </div>
+
+            <div class="impact-card">
+                <h3>0+</h3>
+                <p>Community Partners</p>
+            </div>
+
+            <div class="impact-card">
+                <h3>0+</h3>
+                <p>Volunteers</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <span class="tagline">ABOUT WARMCONNECT</span>
+
+            <h2>
+                Technology with a
+                <span>Human Touch</span>
+            </h2>
+
+            <p>
+                WarmConnect is a smart winter donation platform
+                designed to connect donors, NGOs and volunteers.
+
+                It helps organize winter essentials, identify
+                community requirements and coordinate donations
+                more efficiently.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+
         <h2>How WarmConnect Works</h2>
-        <p>Three simple steps to spread warmth and happiness.</p>
-    </div>
 
-    <div class="steps-container">
+        <p>Three simple steps to spread warmth.</p>
 
-        <!-- Step 1: Donate -->
-        <div class="step-card">
-            <div class="step-icon">🎁</div>
-            <h3>01. Donate</h3>
-            <p>
-                Donors register and contribute winter essentials
-                such as blankets, jackets, sweaters and warm clothes.
-            </p>
-        </div> 
+        <div class="steps-container">
 
-        <!-- Step 2: Smart Match -->
-        <div class="step-card">
-            <div class="step-icon">🤝</div>
-            <h3>02. Smart Match</h3>
-            <p>
-                Our platform matches available donations with
-                NGO requirements based on item type, quantity
-                and location.
-            </p>
+            <div class="step-card">
+                <div class="step-icon">🎁</div>
+                <h3>Donate</h3>
+                <p>Share blankets, jackets and winter essentials.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">🤝</div>
+                <h3>Match</h3>
+                <p>Connect donations with NGO requirements.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">🚚</div>
+                <h3>Deliver</h3>
+                <p>Help deliver essentials to communities in need.</p>
+            </div>
+
         </div>
 
-        <!-- Step 3: Deliver -->
-        <div class="step-card">
-            <div class="step-icon">🚚</div>
-            <h3>03. Deliver</h3>
-            <p>
-                Volunteers coordinate the delivery and ensure
-                winter essentials reach the communities in need.
-            </p>
-        </div>
+    </section>
 
-    </div>
 
-</section>
+    <!-- Donation Section -->
+    <section class="donate-section" id="donate">
+
+        <h2>Be the Reason Someone Smiles</h2>
+
+        <p>
+            Your unused winter essentials could make
+            someone's cold night a little warmer.
+        </p>
+
+        <a href="#donateform"
+            class="primary-button">
+            ♥ Get Involved →
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>♡ WarmConnect</h2>
+        <p>Connecting Kindness. Creating Warmth.</p>
+        <p>© 2026 WarmConnect | AWS Winter Hacks</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
