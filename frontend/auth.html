@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WarmConnect | Login & Register</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <header>
+            <nav class="navbar">
+
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="WarmConnect Logo">
+                    <span>WarmConnect</span>
+                </a>
+
+                <a href="index.html" class="nav-button">
+                    Back to Home
+                </a>
+
+            </nav>
+        </header>
+
+        <section class="donation-form">
+
+            <h2>Welcome to WarmConnect</h2>
+
+            <p>Login or create your account to spread warmth.</p>
+
+            <div class="auth-buttons">
+                <button type="button" id="loginTab">
+                    Login
+                </button>
+
+                <button type="button" id="registerTab">
+                    Register
+                </button>
+            </div>
+
+            <form id="loginForm">
+
+                <h3>Login to Your Account</h3>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter Password"
+                    required
+                >
+
+                <select id="loginRole" required>
+                    <option value="">Select Account Type</option>
+                    <option value="donor">Donor</option>
+                    <option value="ngo">NGO</option>
+                </select>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <form id="registerForm" style="display: none;">
+
+                <h3>Create New Account</h3>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create Password"
+                    required
+                >
+
+                <select id="registerRole" required>
+                    <option value="">Select Account Type</option>
+                    <option value="donor">Donor</option>
+                    <option value="ngo">NGO</option>
+                </select>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p id="authMessage"></p>
+
+        </section>
+
+    </div>
+    <script src="auth.js"></script>
+</body>
+
+</html>
