@@ -1,79 +1,104 @@
 
 const API_URL = "http://localhost:5000/api/auth";
 
-// Get HTML elements
-const loginTab = document.getElementById("loginTab");
-const registerTab = document.getElementById("registerTab");
+// ===== GET HTML ELEMENTS =====
 
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+
 const authMessage = document.getElementById("authMessage");
 
-// Switch to Login
-loginTab.addEventListener("click", () => {
+// ===== SWITCH BETWEEN LOGIN AND REGISTER =====
+
+function showLogin() {
     loginForm.style.display = "block";
     registerForm.style.display = "none";
-    authMessage.textContent = "";
-});
 
-// Switch to Register
-registerTab.addEventListener("click", () => {
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
+
+    authMessage.textContent = "";
+}
+
+function showRegister() {
     loginForm.style.display = "none";
     registerForm.style.display = "block";
+
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+
     authMessage.textContent = "";
-});
+}
 
-// Register User
-registerForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+loginTab.addEventListener("click", showLogin);
+registerTab.addEventListener("click", showRegister);
 
-    const name = document.getElementById("registerName").value.trim();
-    const email = document.getElementById("registerEmail").value.trim();
-    const password = document.getElementById("registerPassword").value;
-    const role = document.getElementById("registerRole").value;
+// ===== REGISTER USER =====
+
+registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const userData = {
+        name: document.getElementById("registerName").value.trim(),
+        email: document.getElementById("registerEmail").value.trim(),
+        password: document.getElementById("registerPassword").value,
+        role: document.getElementById("registerRole").value
+    };
+
+    if (!userData.name || !userData.email || !userData.password) {
+        authMessage.textContent = "Please fill in all required fields.";
+        return;
+    }
+
+    if (!["donor", "ngo"].includes(userData.role)) {
+        authMessage.textContent = "Please select a valid account type.";
+        return;
+    }
 
     try {
-        authMessage.textContent = "Registering...";
+        authMessage.textContent = "Creating your account...";
 
         const response = await fetch(`${API_URL}/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                name,
-                email,
-                password,
-                role
-            })
+            body: JSON.stringify(userData)
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Registration failed");
+            throw new Error(data.message || "Registration failed.");
         }
 
-        authMessage.textContent = "Registration successful! Please login.";
+        authMessage.textContent =
+            "Registration successful! Please login.";
 
         registerForm.reset();
-
-        loginForm.style.display = "block";
-        registerForm.style.display = "none";
+        showLogin();
 
     } catch (error) {
         authMessage.textContent = error.message;
     }
 });
 
-// Login User
-loginForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+// ===== LOGIN USER =====
+
+loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
     const selectedRole = document.getElementById("loginRole").value;
+
+    if (!email || !password) {
+        authMessage.textContent = "Please enter your email and password.";
+        return;
+    }
 
     try {
         authMessage.textContent = "Logging in...";
@@ -83,33 +108,31 @@ loginForm.addEventListener("submit", async (e) => {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                email,
-                password
-            })
+            body: JSON.stringify({ email, password })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Login failed");
+            throw new Error(data.message || "Login failed.");
         }
 
         if (data.user.role !== selectedRole) {
-            throw new Error("Please select the correct account type.");
+            throw new Error(
+                `This account is registered as ${data.user.role}. Please select the correct role.`
+            );
         }
 
-        // Save login information
+        // Save login details
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
         authMessage.textContent = "Login successful!";
 
-        // Redirect according to role
+        // Redirect according to user role
         if (data.user.role === "donor") {
             window.location.href = "donor-dashboard.html";
-        } 
-        else if (data.user.role === "ngo") {
+        } else if (data.user.role === "ngo") {
             window.location.href = "ngo-dashboard.html";
         }
 

@@ -5,7 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>WarmConnect | Share Warmth, Spread Hope</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,7 +16,6 @@
     <!-- Snowfall Animation -->
     <div class="snow-container" id="snow"></div>
 
-    <!-- Complete Website Wrapper -->
     <div class="page-wrapper" id="pageWrapper">
 
         <!-- Navigation -->
@@ -35,15 +36,15 @@
 
                 <div class="nav-actions">
 
-    <a href="auth.html" class="nav-button">
-        Login / Register
-    </a>
+                    <a href="auth.html" class="nav-button">
+                        Login / Register
+                    </a>
 
-    <a href="#donate" class="nav-button">
-        ♥ Donate Now
-    </a>
+                    <a href="#donate" class="nav-button">
+                        ♥ Donate Now
+                    </a>
 
-</div>
+                </div>
 
             </nav>
         </header>
@@ -121,7 +122,7 @@
 
             <div class="about-content">
 
-                <span class="tagline">ABOUT WARMCONNECT</span>
+                <span class="tagline">ABOUT WARМCONNECT</span>
 
                 <h2>
                     Technology with a
@@ -172,7 +173,7 @@
 
         </section>
 
-        <!-- Donation Section -->
+        <!-- Donate Section -->
         <section class="donate-section" id="donate">
 
             <h2>Be the Reason Someone Smiles</h2>
@@ -188,30 +189,58 @@
 
         </section>
 
-        <!-- Donation Form -->
+        <!-- Donation Form - Connected to Backend -->
         <section class="donation-form" id="donateform">
 
             <h2>Become a Donor</h2>
 
             <p>Join us in spreading warmth this winter.</p>
 
-            <form>
+            <form id="donationForm">
 
-                <input type="text" placeholder="Your Name" required>
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Donation Item Name"
+                    required
+                >
 
-                <input type="email" placeholder="Your Email" required>
+                <textarea
+                    id="description"
+                    placeholder="Describe your donation"
+                ></textarea>
 
-                <select required>
-                    <option value="">Select Donation Item</option>
-                    <option>Blankets</option>
-                    <option>Jackets</option>
-                    <option>Sweaters</option>
-                    <option>Warm Clothes</option>
+                <select id="category" required>
+                    <option value="">Select Donation Category</option>
+                    <option value="Clothes">Clothes</option>
+                    <option value="Blankets">Blankets</option>
+                    <option value="Food">Food</option>
+                    <option value="Books">Books</option>
+                    <option value="Other">Other</option>
                 </select>
 
-                <button type="submit">Submit Donation</button>
+                <input
+                    type="number"
+                    id="quantity"
+                    placeholder="Enter Quantity"
+                    min="1"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="pickupAddress"
+                    placeholder="Enter Pickup Address"
+                    required
+                >
+
+                <button type="submit">
+                    Submit Donation
+                </button>
 
             </form>
+
+            <p id="donationMessage"></p>
 
         </section>
 
@@ -219,14 +248,19 @@
         <footer>
 
             <h2>♡ WarmConnect</h2>
+
             <p>Connecting Kindness. Creating Warmth.</p>
+
             <p>© 2026 WarmConnect | AWS Winter Hacks</p>
 
         </footer>
 
     </div>
 
+    <!-- JavaScript Files -->
     <script src="script.js"></script>
+    <script src="donation.js"></script>
 
 </body>
+
 </html>

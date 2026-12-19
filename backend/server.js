@@ -89,5 +89,6 @@ app.get(
         });
     }
 );
+const donationRoutes = require("./routes/donationRoutes");
 app.use("/api/donations", donationRoutes);
 startServer();
